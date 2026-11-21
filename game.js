@@ -1,4 +1,4 @@
-import * as THREE from 'three';
+import * as THREE from './vendor/three.module.js';
 const $=s=>document.querySelector(s),R=new THREE.WebGLRenderer({canvas:$('#game'),antialias:true}),S=new THREE.Scene(),C=new THREE.PerspectiveCamera(58,innerWidth/innerHeight,.1,100),Y=new THREE.Vector3(0,1,0),T=new THREE.Clock();
 R.setPixelRatio(Math.min(devicePixelRatio,1.5));R.shadowMap.enabled=true;R.outputColorSpace=THREE.SRGBColorSpace;R.toneMapping=THREE.ACESFilmicToneMapping;S.background=new THREE.Color(0x0e1420);S.fog=new THREE.Fog(0x0e1420,18,46);
 const mat=(c,o=1)=>new THREE.MeshStandardMaterial({color:c,roughness:o}),M={floor:mat(0x252d3a),wall:mat(0x8793a3),dark:mat(0x111722),desk:mat(0x596576),cloth:mat(0x343e4d),glass:new THREE.MeshPhysicalMaterial({color:0x819bb2,transparent:true,opacity:.2})};
